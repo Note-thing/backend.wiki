@@ -124,7 +124,7 @@ Cette page répertorie tous les endpoints disponibles via l'API avec des exemple
 }
 ```
 ## GET /api/v1/notes/unlock/:id
-
+Aucune réponse
 ## GET /api/v1/notes/read_only/:id
 ### Réponse 
 ```
