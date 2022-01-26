@@ -3,10 +3,10 @@
 Cette page répertorie tous les endpoints disponibles via l'API avec des exemples de ce qu'elles prennent en paramètre, ainsi que ce qu'elles renvoient
 
 # Code de retour (les plus fréquents)
--403 : Problème d'authentification (manque le header token et / ou utilisateur invalide / inexistant)
--422 : Problème de données (body de la requête invalide)
--2xx : OK
--500 : Problème de code niveau serveur (ne devrait pas arriver sauf si on commence a faire des choses bizarre avec l'API)
+- 403 : Problème d'authentification (manque le header token et / ou utilisateur invalide / inexistant)
+- 422 : Problème de données (body de la requête invalide)
+- 2xx : OK
+- 500 : Problème de code niveau serveur (ne devrait pas arriver sauf si on commence a faire des choses bizarre avec l'API)
 
 
 # Liste des routes
