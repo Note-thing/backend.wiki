@@ -1,9 +1,10 @@
 # Comment contibuer ?
-1. Commencez par récupérer la dernière version du code (branche main)
+1. Faites un fork de ce repository
 2. Ouvrir une issue expliquant ce que vous-voulez améliorer / fixer ou en reprendre une existante
 3. Créer une nouvelle branche à partir de main
-4. Faire vos changements
+4. Faites vos changements
 5. Ouvrez une pull-request afin de merge vos changement, mentionnez la / les issues concernées
-6. Assurez-vous que la pull-request passe les tests automatisés et attendez que quelqu'un donne une review
-7. Une fois que le point 6 est passé, vous pouvez merge votre pull-request dans main
-8. Youpi vous avez fait une contribution au projet
+6. Assurez-vous que la pull-request passe les tests automatisés
+7. Attendez que quelqu'un vienne review votre pull request
+8. Votre pull request est merge 
+9. Youpi vous avez fait une contribution au projet
