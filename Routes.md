@@ -277,11 +277,184 @@ Cette page répertorie tous les endpoints disponibles via l'API avec des exemple
 ]
 ```
 ## POST /api/v1/shared_notes/:uuid/copy
+### Requête
+```
+{
+    "folder_id": "1"
+}
+```
+### Réponse
+```
+{
+    "folder_id": 1,
+    "read_only": false,
+    "lock": false,
+    "id": 2,
+    "reference_note": 1,
+    "updated_at": "2022-01-26T20:05:43.000Z",
+    "title": "Other",
+    "body": "contenu",
+    "created_at": "2022-01-25T17:00:27.000Z",
+    "has_mirror": true,
+    "tags": []
+}
+```
 ## GET / DELETE /api/v1/shared_notes/:id
-- POST /api/v1/shared_notes
-- POST /api/v1/signin
-- POST /api/v1/signup
-- POST /api/v1/password/forgot
-- POST /api/v1/pasword/reset
-- PATCH /api/v1/users
-- POST /api/v1/users/validate
+### Réponse
+#### GET
+```
+{
+    "folder_id": 1,
+    "read_only": false,
+    "lock": false,
+    "id": 2,
+    "reference_note": 1,
+    "updated_at": "2022-01-26T20:05:43.000Z",
+    "title": "Other",
+    "body": "contenu",
+    "created_at": "2022-01-25T17:00:27.000Z",
+    "has_mirror": true,
+    "tags": []
+}
+```
+#### DELETE
+```
+{
+    "message": "shared note deleted"
+}
+```
+
+## POST /api/v1/shared_notes
+### Requête
+{
+    "note_id": "1",
+    "sharing_type": "mirror"
+}
+### Réponse
+```
+{
+    "folder_id": 1,
+    "read_only": false,
+    "lock": false,
+    "id": 2,
+    "reference_note": 1,
+    "updated_at": "2022-01-26T20:05:43.000Z",
+    "title": "Other",
+    "body": "contenu",
+    "created_at": "2022-01-25T17:00:27.000Z",
+    "has_mirror": true,
+    "tags": []
+}
+```
+## POST /api/v1/signin
+### Requête
+```
+{
+    "email": "aaa@aaa.aa"
+    "password": "pass$w0rd"
+}
+```
+
+### Réponse
+```
+{
+    "user":
+    {
+        "id":1,
+        "email":"aaa@aa.aa",
+        "created_at":"2022-01-25T16:50:10.000Z",
+        "updated_at":"2022-01-25T16:51:55.000Z",
+        "firstname":"John",
+        "lastname":"Smith",
+        "email_validated":true},
+        "token":"3Pv8hukH7q3WV5tB94Z5ya03DzFLDL04D65CfexnW0f2E10JKTow6J8OLRTg66D7a14ADzXYcUU7nt0V1DE22OWJXU0VwbIjM67B93c7t"
+}
+```
+
+## POST /api/v1/signup
+### Requête
+```
+{
+    "email": "aaa@aa.aa",
+    "password": "Pa$$w0rd",
+    "password_confirmation": "Pa$$w0rd",
+    "firstname": "John"
+    "lastname": "Smith"
+}
+```
+### Réponse
+```
+{
+    "user":
+    {
+        "id":1,
+        "email":"aaa@aa.aa",
+        "created_at":"2022-01-25T16:50:10.000Z",
+        "updated_at":"2022-01-25T16:51:55.000Z",
+        "firstname":"John",
+        "lastname":"Smith",
+        "email_validated":true},
+        "token":"3Pv8hukH7q3WV5tB94Z5ya03DzFLDL04D65CfexnW0f2E10JKTow6J8OLRTg66D7a14ADzXYcUU7nt0V1DE22OWJXU0VwbIjM67B93c7t"
+}
+```
+
+## POST /api/v1/password/forgot
+### Requête
+```
+{
+    "email": "aaa@aa.aa"
+}
+```
+### Réponse
+```
+{
+    status: "mail sent"
+}
+```
+
+## POST /api/v1/pasword/reset
+### Requête
+```
+{
+    "password_token": "token",
+    "password": "newPa$$w0rd"
+}
+```
+### Réponse
+```
+{
+    status: "resetted"
+}
+```
+## PATCH /api/v1/users
+### Requête
+```
+{
+    "firstname": "Julien",
+    "lastname": "Montandon",
+    "email": "bbb@bb.bb"
+}
+```
+### Réponse
+```
+{
+    "user":
+    {
+        "id":1,
+        "email":"bbb@bb.bb",
+        "created_at":"2022-01-25T16:50:10.000Z",
+        "updated_at":"2022-01-25T16:51:55.000Z",
+        "firstname":"Julien",
+        "lastname":"Montandon",
+        "email_validated":true},
+        "token":"3Pv8hukH7q3WV5tB94Z5ya03DzFLDL04D65CfexnW0f2E10JKTow6J8OLRTg66D7a14ADzXYcUU7nt0V1DE22OWJXU0VwbIjM67B93c7t"
+}
+```
+
+## POST /api/v1/users/validate
+### Requête
+```
+{
+    "token": "3Pv8hukH7q3WV5tB94Z5ya03DzFLDL04D65CfexnW0f2E10JKTow6J8OLRTg66D7a14ADzXYcUU7nt0V1DE22OWJXU0VwbIjM67B93c7t"
+}
+```
