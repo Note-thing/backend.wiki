@@ -1,4 +1,4 @@
-## Comment contibuer ?
+# Comment contibuer ?
 1. Commencez par récupérer la dernière version du code (branche main)
 2. Ouvrir une issue expliquant ce que vous-voulez améliorer / fixer ou en reprendre une existante
 3. Créer une nouvelle branche à partir de main
