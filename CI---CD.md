@@ -3,7 +3,7 @@ Le pipeline CI/CD se compose de deux github actions :
 
 ### CI rails 
 L'actions CI rails sera exécutée automatiquement sur les branches main et test. Cette action va venir exécuter tous les tests
-à l'aide de [rspec](https://rspec.info/)
+à l'aide de [rspec](https://rspec.info/).
 
 ### CD rails
 L'action CD rails elle est automatiquement exécutée sur la branche deploy. On peut également l'exécuter manuellement sur n'import
