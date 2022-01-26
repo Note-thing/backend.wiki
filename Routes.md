@@ -108,6 +108,7 @@ Cette page répertorie tous les endpoints disponibles via l'API avec des exemple
 }
 ```
 ### Réponse
+```
 {
     "folder_id": 1,
     "read_only": false,
@@ -121,7 +122,7 @@ Cette page répertorie tous les endpoints disponibles via l'API avec des exemple
     "has_mirror": false,
     "tags": []
 }
-
+```
 ## GET /api/v1/notes/unlock/:id
 
 ## GET /api/v1/notes/read_only/:id
