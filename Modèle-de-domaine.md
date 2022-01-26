@@ -16,7 +16,7 @@ On distingue 3 types de partages :
 - **mirror**: le contenu mis à jour du parent va se répercuter sur la note enfant, et symétriquement, une màj de l'enfant va également se faire sur le parent. Les deux notes sont donc constamment synchronisés. Pour éviter les problèmes d'éditions concurrents, un système de lock est mis en place. Quand un utilisateur écrit une note, il *acquiert le lock*. De ce fait, les utilisateurs ayant une note ayant un lien avec cette dernière (parent ou enfant) ne pourront pas éditer leur note. L'utilisateur peut *relacher le lock*, ouvrant l'édition aux autres utilisateur. Une note non-utilisée pendant plus d'une minute *relache le lock **automatiquement***, évitant des vérouillages sans fins.
 - **read_only**: le contenu est mis à jour de la note parente à la note enfante, qui ne peut éditer la note. L'édition de la note enfant impossible.
 - **copy content**: le contenu de la note est copié au moment de la génération du lien. La note nouvellement créé est indépendante, et donc sans parent. Son contenu n'est pas synchronisé avec le parent. 
-
+  
 Prenons l'exemple suivant :   
 ![dagram note](https://github.com/Note-thing/backend/blob/main/docs/diagram.note.drawio.png)
 *note 1* est la note parente, depuis laquelle 3 enfants sont crées.
@@ -28,7 +28,7 @@ Prenons l'exemple suivant :
 Ce modèle représente le partage d'une note. Dans le cas d'une note en partage `copy_content`, l'instant où le partage a été effectué défini l'état (et donc le contenu) de la note qui a être créée pour un utilisateur accédant au partage, d'où les attributs `title` et `body`. 
 Les constantes statiqus `READ_ONLY`, `MIRROR` et `COPY_CONTENT` définissent tout simplement les types de partages disponibles.
 Le uuid est un chaine de caractère utilisé dans le lien du partage pour retrouver la note partagée. 
-Il est important de comprendre que le modèle **SharedNote représente uniquement un partage, une fois que la note sera reçue par un autre utilisateur, ShareNote crééra une nouvelle Note et SharedNote est détruit**.
+Il est important de comprendre que le modèle **SharedNote représente uniquement un partage, une fois que la note sera reçue par un autre utilisateur, ShareNote crééra une nouvelle Note et SharedNote est détruit**.  
 Prenons l'exemple suivante :  
 ![sharing](https://github.com/Note-thing/backend/blob/main/docs/sharing.drawio.png)
 - `user 1` effectue un partage, qui va créé un nouveau SharedNote à partir de `note 1`, avec son contenu au moment du partage.
