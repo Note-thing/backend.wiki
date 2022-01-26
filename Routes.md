@@ -1,4 +1,8 @@
-## Liste des routes :
+# Introduction
+
+Cette page répertorie tous les endpoints disponibles via l'API
+
+# Liste des routes
 - GET /api/v1/tags
 - GET / POST / PUT / PATCH / DELETE /api/v1/tags/:id
 - POST /api/v1/notes/tag
