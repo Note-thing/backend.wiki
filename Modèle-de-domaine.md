@@ -2,7 +2,7 @@
 Notre application étant faite en RoR, nous utilisons l'ORM [Active Record](https://guides.rubyonrails.org/active_record_basics.html), modélisant en objets les tables présentent sur notre SGBDR, qui est MySQL.
 ![model](https://github.com/Note-thing/backend/blob/main/docs/uml.png)
 
-## Briève description des modèles
+## Brève description des modèles
 On constate qu'il existe de nombreux liens de compositions entre les entités. En effet, les tags ne peuvent exister sans notes, qui ne peuvent exister sans dossiers, qui ne peuvent exister sans utilisateur.
 La suppression d'un utilisateur engendrera la suppression en cascade de ses dossiers, notes, tags ou encore notes partagées.
 ### User
@@ -17,7 +17,7 @@ On distingue 3 types de partages :
 - **read_only**: le contenu est mis à jour de la note parente à la note enfante, qui ne peut éditer la note. L'édition de la note enfant impossible.
 - **copy content**: le contenu de la note est copié au moment de la génération du lien. La note nouvellement créé est indépendante, et donc sans parent. Son contenu n'est pas synchronisé avec le parent. 
 
-Prenons l'exemple suivant : 
+Prenons l'exemple suivant :   
 ![dagram note](https://github.com/Note-thing/backend/blob/main/docs/diagram.note.drawio.png)
 *note 1* est la note parente, depuis laquelle 3 enfants sont crées.
 - `note 2` est une note copiée en mirroir. Le contenu écrit par l'utilisateur dans la `note 1` sera écrit dans la note 2. Une personne accédant en même temps à la note 2 pourra lire le contenu mais pas l'éditer. Quand l'utilisateur termine avec la note 1 (en la fermant ou en restant inactif 1 minute), alors l'utilisateur possédant la note 2 pourra l'éditer, avec le contenu mis à jour. L'attribut `lock` nous informe si la note est vérouillée par un autre utilisateur ou non. L'attribut `has_mirror` nous indique qu'une note possède une autre note (enfante ou parente) en copie, de type mirroir et qu'elle peut donc être vérouillée par un autre utilisateur. 
@@ -29,8 +29,8 @@ Ce modèle représente le partage d'une note. Dans le cas d'une note en partage 
 Les constantes statiqus `READ_ONLY`, `MIRROR` et `COPY_CONTENT` définissent tout simplement les types de partages disponibles.
 Le uuid est un chaine de caractère utilisé dans le lien du partage pour retrouver la note partagée. 
 Il est important de comprendre que le modèle **SharedNote représente uniquement un partage, une fois que la note sera reçue par un autre utilisateur, ShareNote crééra une nouvelle Note et SharedNote est détruit**.
-Prenons l'exemple suivante :
-![sharing](https://github.com/Note-thing/backend/blob/main/docs/sharing.note.drawio.png)
+Prenons l'exemple suivante :  
+![sharing](https://github.com/Note-thing/backend/blob/main/docs/sharing.drawio.png)
 - `user 1` effectue un partage, qui va créé un nouveau SharedNote à partir de `note 1`, avec son contenu au moment du partage.
 - quand `user 2` récupère le partage envoyé par `user 1`, la note `note 2` est créé, avec le contenu de ShareNode. S'il s'agit d'un partage de type `mirror` ou `read only`, alors le contenu de `note 2` sera synchronisé avec `note 1`.
 
