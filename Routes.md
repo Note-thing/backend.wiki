@@ -53,8 +53,6 @@ Cette page répertorie tous les endpoints disponibles via l'API avec des exemple
 }
 ```
 
-## TODO CHECK POST /api/v1/notes/tag
-
 ## GET / PUT / PATCH / DELETE /api/v1/notes/:id
 ### Requête
 #### PUT / PATCH
