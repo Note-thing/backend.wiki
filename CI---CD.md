@@ -23,4 +23,4 @@ Cette action va :
 2. Se connecter en SSH sur le serveur de production
 3. Stopper le service
 4. Télécharger les fichiers sur le serveur via [rsync](https://doc.ubuntu-fr.org/rsync)
-5. Exécuter un [script](https://github.com/Note-thing/backend/blob/main/scripts/script.sh) sur le serveur qui va installer les dépendances via ```bundle install```, faire les migrations de la database avec ```db:migrate``` et relancer le service
+5. Exécuter un [script](https://github.com/Note-thing/backend/blob/main/scripts/script.sh) sur le serveur qui va installer les dépendances via ```bundle install```, faire les migrations de la database avec ```rails db:migrate``` et relancer le service
