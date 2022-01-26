@@ -5,4 +5,3 @@ Vous y trouverez :
 - [le modèle de domaine](Modèle-de-domaine)
 - [les routes disponibles](Routes)
 - [notre CI/CD](CI---CD)
-- [notre convention de nommage](Conventions-de-nommage)
