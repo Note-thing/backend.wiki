@@ -7,6 +7,35 @@ Cette page répertorie tous les endpoints disponibles via l'API avec des exemple
 - 422 : Problème de données (body de la requête invalide)
 - 2xx : OK
 
+# Format des erreurs
+Afin de simplifier le traitement des erreurs pour l'utilisateur, toutes les erreures possèdent le **même format** qui est le suivant : 
+```
+{
+    "messages": [
+        "Password confirmation doesn't match Password",
+        "Email has already been taken",
+        "Password is too short (minimum is 6 characters)"
+    ],
+    "code": "bad_request"
+}
+
+```
+- `messages` est un tableau contenant 1 ou plusieurs mesages d'erreurs.
+- `code` est un short du type d'erreur. 
+- le message de réponse http dépend du type d'erreur.
+
+La ligne exhaustive d'erreur est : 
+| Erreur                            | Code                 | Status http |
+|-----------------------------------|----------------------|-------------|
+| Bad Request                       | bad_request          | 400         |
+| Credentials invalides             | invalid_credentials  | 403         |
+| Information invalide              | invalid_information  | 400         |
+| Token JWT invalide                | invalid_token        | 403         |
+| Token JWT manquant                | missing_token        | 403         |
+| Secret JWT manquant (voir config) | no_jwt_secret        | 403         |
+| Not found                         | not_found            | 404         |
+| Entité non-processable            | unprocessable_entity | 422         |
+
 
 # Liste des routes
 ## GET /api/v1/tags
