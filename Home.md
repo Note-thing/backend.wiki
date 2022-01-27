@@ -5,3 +5,4 @@ Vous y trouverez :
 - [le modèle de domaine](Modèle-de-domaine)
 - [les routes disponibles](Routes)
 - [notre CI/CD](CI---CD)
+- [l'utilisation du JWT](JWT)
